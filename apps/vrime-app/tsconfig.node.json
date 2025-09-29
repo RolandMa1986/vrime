@@ -5,14 +5,17 @@
     "moduleResolution": "Node",
     "target": "ESNext",
     "resolveJsonModule": true,
-    "allowSyntheticDefaultImports": true
+    "baseUrl": ".",
+    "allowSyntheticDefaultImports": true,
+    "paths": {
+      "@aibuild/rime-worker": ["../packages/rime-worker"],
+      "@aibuild/rime-worker/*": ["../packages/rime-worker/*"]
+    }
   },
   "include": [
     "vite.config.ts",
     "scripts/**/*.ts",
     "fonts.json",
-    "schemas.json",
-    "target-files.json",
     "package.json"
   ]
 }

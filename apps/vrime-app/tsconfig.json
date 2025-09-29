@@ -13,7 +13,12 @@
     "esModuleInterop": true,
     "lib": ["ESNext", "DOM", "WebWorker"],
     "skipLibCheck": true,
-    "noEmit": true
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@aibuild/rime-worker": ["../packages/rime-worker"],
+      "@aibuild/rime-worker/*": ["../packages/rime-worker/*"]
+    }
   },
   "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.tsx", "src/**/*.vue", "src/**/*.js", "public/processor.js"],
   "references": [{ "path": "./tsconfig.node.json" }]
