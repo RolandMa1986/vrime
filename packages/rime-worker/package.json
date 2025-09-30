@@ -9,11 +9,16 @@
     "data",
     "schemas.json",
     "rime-config",
-    "checksum"
+    "checksum",
+    "client"
   ],
   "exports": {
     ".": "./dist/worker.js",
     "./worker.js": "./dist/worker.js",
+    "./client": {
+      "import": "./client/index.mjs",
+      "types": "./client/index.d.ts"
+    },
     "./schemas.json": "./schemas.json",
     "./data/*": "./data/*"
   },

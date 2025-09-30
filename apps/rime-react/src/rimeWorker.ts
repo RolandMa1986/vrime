@@ -1,22 +1,22 @@
-import { LambdaWorker } from '@libreservice/my-worker'
-import type { RimeResult } from './types/rime'
+import createRimeClient from '@aibuild/rime-worker/client'
+import type { RimeResult } from '@aibuild/rime-worker/client'
 
-const worker = new LambdaWorker('./worker.js')
-
-const setIMEInternal = worker.register('setIME') as (schemaId: string) => Promise<void>
-const processInternal = worker.register('process') as (input: string) => Promise<RimeResult>
-const setPageSizeInternal = worker.register('setPageSize') as (size: number) => Promise<void>
-const selectCandidateInternal = worker.register('selectCandidateOnCurrentPage') as (index: number) => Promise<string>
-const changePageInternal = worker.register('changePage') as (backward: boolean) => Promise<string>
-const deployInternal = worker.register('deploy') as () => Promise<void>
-const setOptionInternal = worker.register('setOption') as (option: string, value: boolean) => Promise<void>
+const {
+  setIME,
+  process,
+  setPageSize: setPageSizeInternal,
+  selectCandidateOnCurrentPage,
+  changePage: changePageInternal,
+  deploy: deployInternal,
+  setOption: setOptionInternal
+} = createRimeClient('./worker.js')
 
 export async function setSchema(schemaId: string) {
-  await setIMEInternal(schemaId)
+  await setIME(schemaId)
 }
 
 export async function processKey(input: string) {
-  return processInternal(input)
+  return process(input)
 }
 
 export async function setPageSize(size: number) {
@@ -24,7 +24,7 @@ export async function setPageSize(size: number) {
 }
 
 export async function selectCandidate(index: number) {
-  const payload = await selectCandidateInternal(index)
+  const payload = await selectCandidateOnCurrentPage(index)
   return JSON.parse(payload) as RimeResult
 }
 

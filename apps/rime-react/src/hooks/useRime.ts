@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { changeCandidatePage, processKey, selectCandidate, setOption, setPageSize, setSchema } from '../rimeWorker'
-import type { RimeResult } from '../types/rime'
+import type { RimeResult } from '@aibuild/rime-worker/client'
 import type { FallbackAction, KeyMapping } from '../rime/keyMapping'
 
 export type CompositionState = {

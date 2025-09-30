@@ -8,9 +8,10 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "pnpm --filter @aibuild/rime-worker run build && pnpm --filter @aibuild/vrime-app run build",
+    "build": "pnpm --filter @aibuild/rime-worker run build && pnpm --filter @aibuild/vrime-app run build && pnpm --filter @aibuild/rime-react run build",
     "build:worker": "pnpm --filter @aibuild/rime-worker run build",
     "build:app": "pnpm --filter @aibuild/vrime-app run build",
+    "build:rime-react": "pnpm --filter @aibuild/rime-react run build",
     "dev": "pnpm --filter @aibuild/vrime-app run dev",
     "lint": "pnpm --recursive run lint",
     "test": "pnpm --filter @aibuild/vrime-app run test",
