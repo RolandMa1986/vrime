@@ -3,7 +3,7 @@
     "id": "luna_pinyin",
     "name": "朙月拼音",
     "group": "音码",
-    "emoji": true,
+    "emoji": false,
     "target": "luna-pinyin",
     "dependencies": ["stroke"],
     "family": [
@@ -20,124 +20,6 @@
     "license": "LGPL-3.0-only"
   },
   {
-    "id": "double_pinyin",
-    "name": "自然码双拼",
-    "group": "双拼",
-    "target": "double-pinyin",
-    "dependencies": ["luna_pinyin"],
-    "family": [
-      {
-        "id": "double_pinyin_abc",
-        "name": "智能ABC双拼"
-      },
-      {
-        "id": "double_pinyin_flypy",
-        "name": "小鹤双拼"
-      },
-      {
-        "id": "double_pinyin_mspy",
-        "name": "微软双拼"
-      },
-      {
-        "id": "double_pinyin_pyjj",
-        "name": "拼音加加双拼"
-      }
-    ],
-    "license": "GPL-3.0-only"
-  },
-  {
-    "id": "wubi86",
-    "name": "86五笔",
-    "group": "形码",
-    "target": "wubi",
-    "dependencies": ["pinyin_simp"],
-    "variants": [],
-    "extended": true,
-    "family": [
-      {
-        "id": "wubi_pinyin",
-        "name": "86五笔·拼音"
-      },
-      {
-        "id": "wubi_trad",
-        "name": "86五笔·繁体",
-        "variants": [
-          {
-            "id": "zh_trad",
-            "name": "繁"
-          },
-          {
-            "id": "zh_simp",
-            "name": "简"
-          }
-        ]
-      }
-    ],
-    "license": "LGPL-3.0-only"
-  },
-  {
-    "id": "pinyin_simp",
-    "name": "袖珍简拼",
-    "group": "音码",
-    "target": "pinyin-simp",
-    "dependencies": ["stroke"],
-    "variants": [],
-    "license": "Apache-2.0"
-  },
-  {
-    "id": "terra_pinyin",
-    "name": "地球拼音",
-    "group": "音码",
-    "target": "terra-pinyin",
-    "dependencies": ["stroke"],
-    "license": "LGPL-3.0-only"
-  },
-  {
-    "id": "bopomofo",
-    "name": "注音",
-    "group": "音码",
-    "target": "bopomofo",
-    "dependencies": ["terra_pinyin", "stroke"],
-    "variants": [
-      {
-        "id": "zh_hans",
-        "name": "简"
-      },
-      {
-        "id": "zh_hant_tw",
-        "name": "臺",
-        "languages": ["zh-TW"]
-      },
-      {
-        "id": "zh_hant",
-        "name": "繁",
-        "languages": ["zh-HK"]
-      }
-    ],
-    "family": [
-      {
-        "id": "bopomofo_express",
-        "name": "注音·快打"
-      }
-    ],
-    "license": "LGPL-3.0-only"
-  },
-  {
-    "id": "cangjie5",
-    "name": "仓颉五代",
-    "group": "形码",
-    "target": "cangjie",
-    "dependencies": ["luna_quanpin"],
-    "extended": true,
-    "family": [
-      {
-        "id": "cangjie5_express",
-        "name": "仓颉五代·快打"
-      }
-    ],
-    "license": "LGPL-3.0-only"
-  },
-  {
     "id": "stroke",
     "name": "五笔画",
     "group": "形码",
@@ -145,46 +27,5 @@
     "dependencies": ["luna_pinyin"],
     "variants": [],
     "license": "LGPL-3.0-only"
-  },
-  {
-    "id": "array30",
-    "name": "行列30",
-    "group": "形码",
-    "target": "array",
-    "dependencies": ["luna_quanpin"],
-    "extended": true,
-    "hideComment": "emoji",
-    "license": "GPL-3.0-only"
-  },
-  {
-    "id": "stenotype",
-    "name": "打字速记法",
-    "group": "音码",
-    "target": "stenotype",
-    "dependencies": ["luna_pinyin"],
-    "license": "GPL-3.0-only"
-  },
-  {
-    "id": "scj6",
-    "name": "快速仓颉",
-    "group": "形码",
-    "target": "scj",
-    "dependencies": ["luna_quanpin"],
-    "license": "GPL-3.0-only"
-  },
-  {
-    "id": "quick5",
-    "name": "速成",
-    "group": "形码",
-    "target": "quick",
-    "dependencies": ["luna_quanpin"],
-    "license": "LGPL-3.0-only"
-  },
-  {
-    "id": "xiaobai_simp",
-    "name": "小白九键",
-    "group": "九键",
-    "target": "zhou9110/rime-xiaobai_simp",
-    "dependencies": ["luna_quanpin"]
   }
 ]

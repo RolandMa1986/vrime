@@ -2,17 +2,30 @@ import { platform } from 'os'
 import { spawnSync } from 'child_process'
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, cpSync, rmSync } from 'fs'
 import { cwd, chdir, exit } from 'process'
+import { join } from 'path'
 import yaml from 'js-yaml'
 import {
   Recipe,
   getBinaryNames,
   GitHubDownloader
 } from '@libreservice/micro-plum'
-import { rf, utf8, ensure, md5sum } from './util.js'
+import { rf, utf8, ensure, md5sum, chdirRoot, workerRoot } from './util.js'
 import packageJson from '../package.json' assert { type: 'json' }
 import schemas from '../schemas.json' assert { type: 'json' }
 
+chdirRoot()
 const root = cwd()
+const DATA_DIR = join(workerRoot, 'data')
+const DIST_DIR = join(workerRoot, 'dist')
+const RIME_CONFIG_DIR = join(workerRoot, 'rime-config')
+const schemaNamePath = join(DATA_DIR, 'schema-name.json')
+const schemaFilesPath = join(DATA_DIR, 'schema-files.json')
+const schemaTargetPath = join(DATA_DIR, 'schema-target.json')
+const dependencyMapPath = join(DATA_DIR, 'dependency-map.json')
+const targetFilesPath = join(DATA_DIR, 'target-files.json')
+const targetVersionPath = join(DATA_DIR, 'target-version.json')
+
+mkdirSync(DIST_DIR, { recursive: true })
 const { version } = packageJson
 const RIME_DIR = 'build/librime_native/bin'
 const defaultPath = `${RIME_DIR}/default.yaml`
@@ -60,7 +73,7 @@ function parseYaml (schemaId: string) {
 }
 
 function getPackageDir (target: string) {
-  return `public/ime/${target}`
+  return join(DIST_DIR, 'ime', target)
 }
 
 function readJson (path: string, defaultValue: any) {
@@ -86,19 +99,19 @@ for (const fileName of ['rime.lua', 'lua', 'opencc']) {
 }
 
 mkdirSync(`${RIME_DIR}/opencc`, { recursive: true })
-for (const fileName of readdirSync('rime-config')) {
-  cpSync(`rime-config/${fileName}`, `${RIME_DIR}/${fileName}`, { recursive: true })
+for (const fileName of readdirSync(RIME_CONFIG_DIR)) {
+  cpSync(`${RIME_CONFIG_DIR}/${fileName}`, `${RIME_DIR}/${fileName}`, { recursive: true })
 }
-await Promise.all(['prelude', 'essay', 'emoji'].map(target => install(new Recipe(new GitHubDownloader(target)))))
+await Promise.all(['prelude'].map(target => install(new Recipe(new GitHubDownloader(target)))))
 
 // remove emoji_category as I don't want to visit a zoo when I type 东吴
-const emojiJson = `${RIME_DIR}/opencc/emoji.json`
-const emojiCategory = `${RIME_DIR}/opencc/emoji_category.txt`
-const emojiContent = JSON.parse(readFileSync(emojiJson, utf8))
-const emojiDict = emojiContent.conversion_chain[0].dict
-emojiDict.dicts = emojiDict.dicts.filter(({ file }: { file: string }) => file !== 'emoji_category.txt')
-writeFileSync(emojiJson, JSON.stringify(emojiContent))
-rmSync(emojiCategory, rf)
+// const emojiJson = `${RIME_DIR}/opencc/emoji.json`
+// const emojiCategory = `${RIME_DIR}/opencc/emoji_category.txt`
+// const emojiContent = JSON.parse(readFileSync(emojiJson, utf8))
+// const emojiDict = emojiContent.conversion_chain[0].dict
+// emojiDict.dicts = emojiDict.dicts.filter(({ file }: { file: string }) => file !== 'emoji_category.txt')
+// writeFileSync(emojiJson, JSON.stringify(emojiContent))
+// rmSync(emojiCategory, rf)
 
 for (const schema of schemas) {
   const recipe = new Recipe(new GitHubDownloader(schema.target, [schema.id]))
@@ -106,8 +119,8 @@ for (const schema of schemas) {
   if (!(target in targetManifest)) {
     targetManifest[target] = []
     targetFiles[target] = []
-    targetLicense[target] = schema.license ?? "MIT"
   }
+  targetLicense[target] = schema.license ?? targetLicense[target] ?? 'MIT'
   ids.push(schema.id)
   // @ts-ignore
   if (schema.disabled) {
@@ -205,7 +218,7 @@ for (const [target, manifest] of Object.entries(targetManifest)) {
   }
 }
 
-const oldTargetFiles = readJson('target-files.json', {}) as typeof targetFiles
+const oldTargetFiles = readJson(targetFilesPath, {}) as typeof targetFiles
 
 const updatedTargets = []
 for (const [target, files] of Object.entries(targetFiles)) {
@@ -238,13 +251,13 @@ if (updatedTargets.length) {
 
 // add/modify || remove
 if (updatedTargets.length || Object.keys(targetFiles).length !== Object.keys(oldTargetFiles).length) {
-  writeFileSync('target-files.json', JSON.stringify(targetFiles))
+  writeFileSync(targetFilesPath, JSON.stringify(targetFiles))
 }
 
-writeFileSync('schema-name.json', JSON.stringify(schemaName))
-writeFileSync('schema-files.json', JSON.stringify(schemaFiles))
-writeFileSync('schema-target.json', JSON.stringify(schemaTarget))
-writeFileSync('dependency-map.json', JSON.stringify(dependencyMap))
-writeFileSync('target-version.json', JSON.stringify(targetVersion))
+writeFileSync(schemaNamePath, JSON.stringify(schemaName))
+writeFileSync(schemaFilesPath, JSON.stringify(schemaFiles))
+writeFileSync(schemaTargetPath, JSON.stringify(schemaTarget))
+writeFileSync(dependencyMapPath, JSON.stringify(dependencyMap))
+writeFileSync(targetVersionPath, JSON.stringify(targetVersion))
 
 console.log("Run 'pnpm run wasm' before 'pnpm run dev' to update rime.data.")

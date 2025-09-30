@@ -41,6 +41,11 @@ const storageKey = 'selectedFonts'
 
 const lazyCache = new LazyCache('font')
 
+const cdnOrigin = __LIBRESERVICE_CDN__
+const localBaseUrl = typeof window !== 'undefined' && window.location
+  ? new URL(import.meta.env.BASE_URL, window.location.origin).href
+  : import.meta.env.BASE_URL
+
 async function loadFont (fontFamily: string) {
   if (loadedFonts.includes(fontFamily)) {
     return
@@ -52,13 +57,14 @@ async function loadFont (fontFamily: string) {
     version
   } = fontMap[fontFamily]
   const fontFaces: string[] = []
+  const basePath = cdnOrigin
+    ? `${cdnOrigin.replace(/\/?$/, '/')}${version}/dist/`
+    : localBaseUrl
   for (let i = 0; i < files.length; ++i) {
     const file = files[i]
-    const url = (
-      '__LIBRESERVICE_CDN__' // eslint-disable-line no-constant-condition
-        ? `https://cdn.jsdelivr.net/npm/@libreservice/font-collection@${version}/dist/`
-        : './'
-    ) + file
+    const url = cdnOrigin
+      ? `${basePath}${file}`
+      : new URL(file, basePath).href
     const buffer = await lazyCache.get(file, version, url)
     const blob = new Blob([buffer], { type: 'font/woff2' })
     const blobURL = URL.createObjectURL(blob)

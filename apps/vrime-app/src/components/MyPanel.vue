@@ -181,13 +181,14 @@ async function analyze(result: RIME_RESULT, rimeKey: string) {
     preEditBody.value = result.body
     preEditTail.value = result.tail
     highlighted.value = result.highlighted
-    menuOptions.value = result.candidates.map((candidate, i) => {
+    const options: MenuOption[] = result.candidates.map((candidate, i) => {
       let label = `${result.selectLabels?.[i] || i + 1} ${candidate.text}`
       if (candidate.comment && (hideComment.value === false || (hideComment.value === 'emoji' && !isEmoji(candidate.text)))) {
         label += ' ' + candidate.comment
       }
-      return { label, key: i }
+      return { label, key: i.toString() } satisfies MenuOption
     })
+    menuOptions.value = options
     prevDisabled.value = result.page === 0
     nextDisabled.value = result.isLastPage
     if (!showMenu.value) {

@@ -12,7 +12,8 @@ import {
   getQueryOrStoredString
 } from './util'
 import { getLanguage } from './locale'
-import schemas from '../schemas.json'
+// @ts-ignore: allow importing JSON without type declarations
+import schemas from '@aibuild/rime-worker/schemas.json' assert { type: 'json' }
 import {
   prerequisites,
   install,
@@ -427,7 +428,6 @@ export {
   currentKeyboardLayout,
   loading,
   schemaId,
-  prevSchemaId,
   ime,
   defaultSelectOptions,
   selectOptions,

@@ -3,11 +3,17 @@ import { spawnSync } from 'child_process'
 import { exit } from 'process'
 import {
   existsSync,
+  mkdirSync,
   readFileSync,
   writeFileSync
 } from 'fs'
 import { globSync } from 'glob'
-import { ensure, utf8 } from './util.js'
+import { ensure, utf8, chdirRoot, workerRoot } from './util.js'
+import { join } from 'path'
+
+chdirRoot()
+
+const DIST_DIR = join(workerRoot, 'dist')
 
 const OPENCC_TARGET = '/usr/share/opencc'
 const LIB_PATH = 'build/sysroot/usr/lib'
@@ -48,7 +54,7 @@ const compileArgs = [
   '--preload-file', `${OPENCC_HOST}@${OPENCC_TARGET}`,
   '--preload-file', `${DEFAULT_PATH}@${RIME_SHARED}/build/default.yaml`,
   '-I', 'build/sysroot/usr/include',
-  '-o', 'public/rime.js'
+  '-o', join(DIST_DIR, 'rime.js')
 ]
 
 for (const file of ['rime.lua', 'lua']) {
@@ -105,9 +111,11 @@ if (PLATFORM === 'win32') {
   }
 }
 
+mkdirSync(DIST_DIR, { recursive: true })
+
 ensure(spawnSync(empp, [
   ...compileArgs,
-  'wasm/api.cpp',
+  join(workerRoot, 'wasm/api.cpp'),
   ...linkArgs
 ], {
   stdio: 'inherit'

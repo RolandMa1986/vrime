@@ -1,0 +1,58 @@
+{
+  "name": "@aibuild/rime-worker",
+  "version": "2.3.0-beta",
+  "description": "WebAssembly-powered Rime backend worker bundle for VRIME.",
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "files": [
+    "dist",
+    "data",
+    "schemas.json",
+    "rime-config",
+    "checksum"
+  ],
+  "exports": {
+    ".": "./dist/worker.js",
+    "./worker.js": "./dist/worker.js",
+    "./schemas.json": "./schemas.json",
+    "./data/*": "./data/*"
+  },
+  "main": "dist/worker.js",
+  "module": "dist/worker.js",
+  "scripts": {
+    "submodule": "node --loader ts-node/esm scripts/update_submodule.ts",
+    "lib": "node --loader ts-node/esm scripts/build_lib.ts",
+    "lib:yaml-cpp": "pnpm run lib -- yaml-cpp",
+    "lib:leveldb": "pnpm run lib -- leveldb",
+    "lib:marisa": "pnpm run lib -- marisa",
+    "lib:opencc": "pnpm run lib -- opencc",
+    "lib:glog": "pnpm run lib -- glog",
+    "lib:rime": "pnpm run lib -- rime",
+    "native": "node --loader ts-node/esm scripts/build_native.ts",
+    "schema": "node --loader ts-node/esm scripts/install_schemas.ts",
+    "wasm": "node --loader ts-node/esm scripts/build_wasm.ts",
+    "clean:ime": "node --loader ts-node/esm scripts/clean_ime.ts",
+    "bundle": "rollup -c rollup.config.js",
+    "checksum": "node --loader ts-node/esm scripts/checksum.ts",
+    "build": "pnpm run schema && pnpm run wasm && pnpm run bundle && pnpm run checksum"
+  },
+  "dependencies": {
+    "@libreservice/lazy-cache": "^0.1.2",
+    "@libreservice/my-worker": "^0.4.2"
+  },
+  "devDependencies": {
+    "@libreservice/micro-plum": "^0.2.3",
+    "@rollup/plugin-json": "^6.1.0",
+    "@rollup/plugin-node-resolve": "^15.2.3",
+    "@rollup/plugin-replace": "^5.0.7",
+    "@types/js-yaml": "^4.0.9",
+    "esbuild": "^0.23.0",
+    "glob": "^11.0.0",
+    "js-yaml": "^4.1.0",
+    "rollup": "^4.18.1",
+    "rollup-plugin-esbuild": "^6.1.1",
+    "ts-node": "^10.9.2",
+    "tslib": "^2.6.3",
+    "typescript": "^5.5.3"
+  }
+}

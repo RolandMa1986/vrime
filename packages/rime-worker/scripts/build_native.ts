@@ -7,9 +7,11 @@ import { spawnSync, SpawnSyncOptionsWithBufferEncoding } from 'child_process'
 import {
   rf,
   ensure,
-  patch
+  patch,
+  chdirRoot
 } from './util.js'
 
+chdirRoot()
 const root = cwd()
 const PLATFORM = platform()
 

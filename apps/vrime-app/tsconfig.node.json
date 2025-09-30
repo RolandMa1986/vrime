@@ -8,8 +8,12 @@
     "baseUrl": ".",
     "allowSyntheticDefaultImports": true,
     "paths": {
-      "@aibuild/rime-worker": ["../packages/rime-worker"],
-      "@aibuild/rime-worker/*": ["../packages/rime-worker/*"]
+      "@aibuild/rime-worker": [
+        "../../packages/rime-worker"
+      ],
+      "@aibuild/rime-worker/*": [
+        "../../packages/rime-worker/*"
+      ]
     }
   },
   "include": [

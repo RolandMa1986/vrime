@@ -1,8 +1,9 @@
 import { mkdirSync, cpSync } from 'fs'
 import { cwd, chdir } from 'process'
 import { spawnSync, SpawnSyncOptionsWithBufferEncoding } from 'child_process'
-import { ensure } from './util.js'
+import { ensure, chdirRoot } from './util.js'
 
+chdirRoot()
 const root = cwd()
 const includeBoost = `${root}/build/sysroot/usr/include/boost`
 mkdirSync(includeBoost, { recursive: true })

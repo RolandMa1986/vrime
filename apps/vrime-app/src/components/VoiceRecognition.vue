@@ -4,6 +4,8 @@ import { NModal, NProgress, NButton, NText, NAlert, NA } from 'naive-ui'
 import { createOnlineRecognizer, type OnlineRecognizer } from '../sherpa-onnx-asr';
 import { isRecording, recognisedText } from '../control';
 
+const voiceRecognitionCdn = __VOICE_RECOGNITION_CDN__
+
 // const { showRecorder } = defineProps<{ showRecorder: boolean }>()
 
 // This file copies and modifies code
@@ -205,8 +207,10 @@ export default defineComponent({
       Module.locateFile = function (path: string, scriptDirectory = '') {
         // console.log(`path: ${path}, scriptDirectory: ${scriptDirectory}`);
         // return scriptDirectory + path;
-        const cdn = '__VOICE_RECOGNITION_CDN__'
-        return cdn + path;
+        if (voiceRecognitionCdn) {
+          return voiceRecognitionCdn + path
+        }
+        return scriptDirectory + path;
       };
 
       // https://emscripten.org/docs/api_reference/module.html#Module.locateFile
@@ -331,7 +335,7 @@ export default defineComponent({
     }
   },
   mounted() {
-    if ((window as any).navigator.mediaDevices.getUserMedia) {
+    if ((window as any).navigator.mediaDevices?.getUserMedia) {
       console.log('getUserMedia supported.');
     } else {
       console.log('getUserMedia not supported on your browser!');

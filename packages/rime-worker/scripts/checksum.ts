@@ -1,6 +1,8 @@
 import { readFileSync } from 'fs'
 import { exit } from 'process'
-import { md5sum } from './util.js'
+import { md5sum, chdirWorkerRoot } from './util.js'
+
+chdirWorkerRoot()
 
 const content = readFileSync('checksum', { encoding: 'utf-8' })
 const iter = content.matchAll(/(\S+)\s+(\S+)/g)

@@ -16,8 +16,8 @@
     "noEmit": true,
     "baseUrl": ".",
     "paths": {
-      "@aibuild/rime-worker": ["../packages/rime-worker"],
-      "@aibuild/rime-worker/*": ["../packages/rime-worker/*"]
+  "@aibuild/rime-worker": ["../../packages/rime-worker"],
+  "@aibuild/rime-worker/*": ["../../packages/rime-worker/*"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.tsx", "src/**/*.vue", "src/**/*.js", "public/processor.js"],

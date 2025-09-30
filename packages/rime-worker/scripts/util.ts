@@ -1,10 +1,22 @@
 import { cwd, chdir } from 'process'
+import { dirname, resolve } from 'path'
+import { fileURLToPath } from 'url'
 import { spawnSync, SpawnSyncOptionsWithStringEncoding } from 'child_process'
 import { readFileSync } from 'fs'
 import { createHash } from 'crypto'
 
 const utf8: SpawnSyncOptionsWithStringEncoding = { encoding: 'utf-8' }
 const rf = { recursive: true, force: true }
+const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..')
+const workerRoot = resolve(repoRoot, 'packages/rime-worker')
+
+function chdirRoot () {
+  chdir(repoRoot)
+}
+
+function chdirWorkerRoot () {
+  chdir(workerRoot)
+}
 
 function ensure (result: ReturnType<typeof spawnSync>) {
   if (result.status !== 0) {
@@ -39,6 +51,10 @@ function md5sum (path: string) {
 export {
   utf8,
   rf,
+  repoRoot,
+  workerRoot,
+  chdirRoot,
+  chdirWorkerRoot,
   ensure,
   patch,
   md5sum

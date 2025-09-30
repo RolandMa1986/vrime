@@ -14,13 +14,13 @@ However, you are more than welcomed to host a customized version of My RIME to d
 * Replicate build steps locally. You may reference [README](../README.md), [Dockerfile](../Dockerfile) or `build` job of [CI script](../.github/workflows/build.yml).
 Those steps work on Ubuntu latest stable and LTS release.
 It's highly recommended to be done BEFORE your customization, in order to locate problems.
-* Customize [schemas.json](../schemas.json).
-* If your IME has `*.custom.yaml`, place them under [rime-config](../rime-config/).
-* Run `pnpm run schema`.
-* Run `pnpm run wasm` (given `pnpm run lib` has already been executed).
-* Test by `pnpm run dev`.
+* Customize [schemas.json](../packages/rime-worker/schemas.json).
+* If your IME has `*.custom.yaml`, place them under [rime-config](../packages/rime-worker/rime-config/).
+* Run `pnpm --filter @aibuild/rime-worker run schema`.
+* Run `pnpm --filter @aibuild/rime-worker run wasm` (given `pnpm --filter @aibuild/rime-worker run lib` has already been executed).
+* Test by `pnpm --filter @aibuild/vrime-app run dev`.
 * Once everything works fine, run `pnpm run build`.
-* The artifact is in `dist`, and you may deploy it to a static web server.
+* The artifact is in `apps/vrime-app/dist`, and you may deploy it to a static web server.
 
 ## Specification
 `schemas.json` is a list of objects.

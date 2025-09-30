@@ -17,6 +17,10 @@ const emit = defineEmits(['onKeyPress'])
 const micButtonTarget = ref<HTMLElement | null>(null)
 const currentLayout = ref<'num' | 'abc' | 't9'>('t9')
 
+function startBackspaceRepeat() {
+  return globalThis.setInterval(() => onKeyPress('{bksp}'), 100)
+}
+
 function onKeyPress(button: string | KeyboardEvent) {
   emit('onKeyPress', button)
 }
@@ -86,7 +90,7 @@ function swapLayout(toLayout: 'num' | 't9' | 'abc') {
       <NumKey class="numpad-key" @onKeyPress="onKeyPress">2</NumKey>
       <NumKey class="numpad-key" @onKeyPress="onKeyPress">3</NumKey>
       <n-button class="numpad-key" size="large" @click="onKeyPress('{bksp}')"
-        @longclick="setInterval(() => onKeyPress('{bksp}'), 100)"><span v-html="BackspaceRegularSvg"></span></n-button>
+        @longclick="startBackspaceRepeat"><span v-html="BackspaceRegularSvg"></span></n-button>
       <NumKey class="numpad-key" @onKeyPress="onKeyPress">4</NumKey>
       <NumKey class="numpad-key" @onKeyPress="onKeyPress">5</NumKey>
       <NumKey class="numpad-key" @onKeyPress="onKeyPress">6</NumKey>

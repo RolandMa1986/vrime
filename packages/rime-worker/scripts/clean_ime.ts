@@ -1,12 +1,18 @@
-import { rmSync, readdirSync } from 'fs'
+import { existsSync, rmSync, readdirSync } from 'fs'
 import { exit } from 'process'
-import { rf } from './util.js'
-import targetFiles from '../target-files.json' assert { type: 'json' }
+import { rf, chdirWorkerRoot } from './util.js'
+import targetFiles from '../data/target-files.json' assert { type: 'json' }
 
-const imeDir = 'public/ime'
+chdirWorkerRoot()
+
+const imeDir = 'dist/ime'
 
 if (process.env.LIBRESERVICE_CDN) {
   rmSync(imeDir, rf)
+  exit(0)
+}
+
+if (!existsSync(imeDir)) {
   exit(0)
 }
 

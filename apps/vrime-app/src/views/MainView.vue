@@ -27,7 +27,6 @@ import {
   currentKeyboardLayout,
   selectIME,
   schemaId,
-  prevSchemaId,
   ime
 } from "../control";
 import { setMessage } from "../micro-plum";
