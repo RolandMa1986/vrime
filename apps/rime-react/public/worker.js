@@ -396,10 +396,12 @@
 
   var luna_pinyin$3 = "朙月拼音";
   var luna_pinyin_fluency$3 = "朙月拼音·语句流";
+  var pinyin_simp$3 = "袖珍简拼";
   var stroke$4 = "五笔画";
   var schemaName = {
   	luna_pinyin: luna_pinyin$3,
   	luna_pinyin_fluency: luna_pinyin_fluency$3,
+  	pinyin_simp: pinyin_simp$3,
   	stroke: stroke$4
   };
 
@@ -411,23 +413,28 @@
   var luna_quanpin$1 = {
   	prism: "luna_quanpin"
   };
+  var pinyin_simp$2 = {
+  };
   var stroke$3 = {
   };
   var schemaFiles = {
   	luna_pinyin: luna_pinyin$2,
   	luna_pinyin_fluency: luna_pinyin_fluency$2,
   	luna_quanpin: luna_quanpin$1,
+  	pinyin_simp: pinyin_simp$2,
   	stroke: stroke$3
   };
 
   var luna_pinyin$1 = "luna-pinyin";
   var luna_pinyin_fluency$1 = "luna-pinyin";
   var luna_quanpin = "luna-pinyin";
+  var pinyin_simp$1 = "pinyin-simp";
   var stroke$2 = "stroke";
   var schemaTarget = {
   	luna_pinyin: luna_pinyin$1,
   	luna_pinyin_fluency: luna_pinyin_fluency$1,
   	luna_quanpin: luna_quanpin,
+  	pinyin_simp: pinyin_simp$1,
   	stroke: stroke$2
   };
 
@@ -437,54 +444,40 @@
   var luna_pinyin_fluency = [
   	"stroke"
   ];
+  var pinyin_simp = [
+  	"stroke"
+  ];
   var stroke$1 = [
   	"luna_pinyin"
   ];
   var dependencyMap = {
   	luna_pinyin: luna_pinyin,
   	luna_pinyin_fluency: luna_pinyin_fluency,
+  	pinyin_simp: pinyin_simp,
   	stroke: stroke$1
   };
 
   var stroke = [
-  	{
-  		name: "stroke.prism.bin",
-  		md5: "db53594f95a88384fb08cf68770f1855"
-  	},
-  	{
-  		name: "stroke.reverse.bin",
-  		md5: "c9ef3db73ddd5ef8f540c4006dd41e8a"
-  	},
-  	{
-  		name: "stroke.schema.yaml",
-  		md5: "104032be71bea2b1cc7ea65bede494cc"
-  	},
-  	{
-  		name: "stroke.table.bin",
-  		md5: "efec9cb0a314f0f6e8790c9e587010aa"
-  	}
   ];
   var targetFiles = {
   	"luna-pinyin": [
+  ],
+  	"pinyin-simp": [
   	{
-  		name: "luna_pinyin.prism.bin",
-  		md5: "e9b1b69ded064b35dabba1def64a4494"
+  		name: "pinyin_simp.prism.bin",
+  		md5: "f63d0ae4f9fa9ae0f8ca3756254ba112"
   	},
   	{
-  		name: "luna_pinyin.reverse.bin",
-  		md5: "8a6c71ece2d8a434b1d137e6828c7d2e"
+  		name: "pinyin_simp.reverse.bin",
+  		md5: "0a6da52bdc7437661d449d59abdf8094"
   	},
   	{
-  		name: "luna_pinyin.schema.yaml",
-  		md5: "8c436c74e7b2ff3ddad3d0c2f37aad66"
+  		name: "pinyin_simp.schema.yaml",
+  		md5: "a8f31e89a6d2b7c5db47fbc9c929b221"
   	},
   	{
-  		name: "luna_pinyin.table.bin",
-  		md5: "9bf4191062e7caa2dc6e956a46ddd6c7"
-  	},
-  	{
-  		name: "luna_pinyin_fluency.schema.yaml",
-  		md5: "0cb720cd4b3f141919ad931229ccc7a8"
+  		name: "pinyin_simp.table.bin",
+  		md5: "5a9c1633422d813e39f324461b9319c6"
   	}
   ],
   	stroke: stroke
